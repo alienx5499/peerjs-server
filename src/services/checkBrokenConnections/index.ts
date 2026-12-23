@@ -31,17 +31,32 @@ export class CheckBrokenConnections {
 	}
 
 	public start(): void {
+		this.schedule(Date.now() + this.checkInterval);
+	}
+
+	// Schedules against a fixed cadence so that timer lateness and the time
+	// spent in a check do not accumulate between consecutive checks.
+	private schedule(dueAt: number): void {
 		if (this.timeoutId) {
 			clearTimeout(this.timeoutId);
 		}
 
-		this.timeoutId = setTimeout(() => {
-			this.checkConnections();
+		this.timeoutId = setTimeout(
+			() => {
+				this.checkConnections();
 
-			this.timeoutId = null;
+				this.timeoutId = null;
 
-			this.start();
-		}, this.checkInterval);
+				const now = Date.now();
+				let nextDueAt = dueAt + this.checkInterval;
+
+				// never fall behind by more than one interval
+				if (nextDueAt <= now) nextDueAt = now + this.checkInterval;
+
+				this.schedule(nextDueAt);
+			},
+			Math.max(0, dueAt - Date.now()),
+		);
 	}
 
 	public stop(): void {

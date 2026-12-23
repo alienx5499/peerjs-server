@@ -51,7 +51,7 @@
 		"dist/"
 	],
 	"engines": {
-		"node": ">=14"
+		"node": ">=24"
 	},
 	"targets": {
 		"binary": {
@@ -95,7 +95,7 @@
 		"@tsconfig/strictest": "^2.0.1",
 		"@types/cors": "^2.8.6",
 		"@types/jest": "^29.4.0",
-		"@types/node": "^14.18.33",
+		"@types/node": "^24",
 		"@types/yargs": "^17.0.19",
 		"@typescript-eslint/eslint-plugin": "^6.0.0",
 		"@typescript-eslint/parser": "^6.0.0",
