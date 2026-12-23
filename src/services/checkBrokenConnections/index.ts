@@ -64,7 +64,10 @@ export class CheckBrokenConnections {
 
 			const timeSinceLastPing = now - client.getLastPing();
 
-			if (timeSinceLastPing < aliveTimeout) continue;
+			// Timers can fire slightly early or late relative to the wall clock
+			// (timer resolution, event loop load), so a client that would exceed the
+			// timeout before the next scheduled check is treated as expired now.
+			if (timeSinceLastPing + this.checkInterval < aliveTimeout) continue;
 
 			try {
 				client.getSocket()?.close();
